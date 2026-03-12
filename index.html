@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Unity Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <!-- Tilni tanlash paneli -->
+        <div class="language-selector">
+            <button class="lang-btn active" data-lang="uz">UZ</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="ru">RU</button>
+        </div>
+
+        <header>
+            <h1 id="main-title">Cosmic <span class="highlight">Unity</span> Calculator</h1>
+            <p id="main-subtitle">Atom va Koinot sirlarini hisoblang</p>
+        </header>
+
+        <main class="calculator-card">
+            <!-- Asosiy bo'lim tanlash -->
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="atomic" id="mode-atomic-btn">Atom Zarralari</button>
+                <button class="mode-btn" data-mode="planets" id="mode-planets-btn">Sayyoralarda Og'irlik</button>
+            </div>
+
+            <!-- Atom zarralari bo'limi -->
+            <div id="atomic-section" class="calculator-section">
+                <div class="tab-container">
+                    <button class="tab-btn active" data-particle="electron" id="tab-electron">Elektron</button>
+                    <button class="tab-btn" data-particle="proton" id="tab-proton">Proton</button>
+                    <button class="tab-btn" data-particle="neutron" id="tab-neutron">Neytron</button>
+                </div>
+
+                <div class="input-group">
+                    <label for="particle-count" id="label-particle-count"><span id="particle-name">Elektron</span>lar sonini kiriting:</label>
+                    <input type="number" id="particle-count" placeholder="..." min="1" step="any">
+                </div>
+
+                <div class="constant-info">
+                    <p id="label-m-constant"><span id="constant-label">Elektron</span>ning tinch holatdagi massasi:</p>
+                    <code id="m_constant">m<sub>e</sub> ≈ 9.10938356 × 10<sup>-31</sup> kg</code>
+                </div>
+            </div>
+
+            <!-- Sayyoralar bo'limi -->
+            <div id="planets-section" class="calculator-section hidden">
+                <div class="input-group">
+                    <label for="mass-input" id="label-mass-input">Jismning Yerda og'irligini kiriting (kg):</label>
+                    <input type="number" id="mass-input" placeholder="..." min="0.1" step="any">
+                </div>
+
+                <div class="planet-grid">
+                    <div class="planet-btn active" data-planet="mercury">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2647/2647336.png" alt="Mercury" class="planet-img">
+                        <span class="planet-name" data-planet-key="mercury">Merkuriy</span>
+                    </div>
+                    <div class="planet-btn" data-planet="venus">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2647/2647345.png" alt="Venus" class="planet-img">
+                        <span class="planet-name" data-planet-key="venus">Venera</span>
+                    </div>
+                    <div class="planet-btn" data-planet="earth">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2647/2647353.png" alt="Earth" class="planet-img">
+                        <span class="planet-name" data-planet-key="earth">Yer</span>
+                    </div>
+                    <div class="planet-btn" data-planet="mars">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2647/2647362.png" alt="Mars" class="planet-img">
+                        <span class="planet-name" data-planet-key="mars">Mars</span>
+                    </div>
+                    <div class="planet-btn" data-planet="jupiter">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2647/2647370.png" alt="Jupiter" class="planet-img">
+                        <span class="planet-name" data-planet-key="jupiter">Yupiter</span>
+                    </div>
+                    <div class="planet-btn" data-planet="saturn">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2647/2647391.png" alt="Saturn" class="planet-img">
+                        <span class="planet-name" data-planet-key="saturn">Saturn</span>
+                    </div>
+                    <div class="planet-btn" data-planet="uranus">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2647/2647413.png" alt="Uranus" class="planet-img">
+                        <span class="planet-name" data-planet-key="uranus">Uran</span>
+                    </div>
+                    <div class="planet-btn" data-planet="neptune">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2647/2647421.png" alt="Neptune" class="planet-img">
+                        <span class="planet-name" data-planet-key="neptune">Neptun</span>
+                    </div>
+                    <div class="planet-btn" data-planet="moon">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2647/2647432.png" alt="Moon" class="planet-img">
+                        <span class="planet-name" data-planet-key="moon">Oy</span>
+                    </div>
+                    <div class="planet-btn" data-planet="sun">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2647/2647445.png" alt="Sun" class="planet-img">
+                        <span class="planet-name" data-planet-key="sun">Quyosh</span>
+                    </div>
+                </div>
+
+                <div class="constant-info planet-info">
+                    <p id="label-g-constant"><span id="selected-planet-name">Merkuriy</span>da erkin tushish tezlanishi:</p>
+                    <code id="g_constant">g ≈ 3.7 m/s²</code>
+                </div>
+            </div>
+
+            <button id="calculate-btn">Hisoblash</button>
+
+            <div id="result-area" class="result-area hidden">
+                <h3 id="label-result">Natija:</h3>
+                <div class="result-value">
+                    <span id="result-main">0</span> <span id="result-unit" class="unit">kg</span>
+                </div>
+                <div id="extra-results" class="result-details">
+                    <div class="detail-box">
+                        <span id="extra-label-1">Ilmiy ko'rinish:</span>
+                        <strong id="result-extra-1">0</strong>
+                    </div>
+                    <div class="detail-box">
+                        <span id="extra-label-2">Grumda:</span>
+                        <strong id="result-extra-2">0</strong>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p><span class="footer-note">ATABEK DAWLETBAEV</span></p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
